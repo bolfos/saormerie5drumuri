@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meniu – Shaormeria 5 Drumuri</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* TAB BAR */
+        .tab-bar {
+            display: flex;
+            overflow-x: auto;
+            background: #111;
+            border-bottom: 2px solid #ff3c00;
+            padding: 10px;
+            gap: 12px;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #ff3c00;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: #ff3c00;
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
+            padding: 30px 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html">Acasă</a>
+        <a href="meniu.html" class="highlight">Meniu</a>
+        <a href="promotii.html">Promoții</a>
+        <a href="recenzii.html">Recenzii</a>
+        <a href="contact.html">Contact</a>
+        <a href="roata.html" class="highlight">Roata Premiilor</a>
+    </nav>
+
+    <h1 style="text-align:center; margin-top:25px; color:#ff3c00;">Meniul nostru</h1>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="openTab('shaorma')">Shaorma</button>
+        <button class="tab-btn" onclick="openTab('meniuri')">Meniuri</button>
+        <button class="tab-btn" onclick="openTab('sandwich')">Sandwich</button>
+        <button class="tab-btn" onclick="openTab('burger')">Burger</button>
+        <button class="tab-btn" onclick="openTab('garnituri')">Garnituri</button>
+        <button class="tab-btn" onclick="openTab('sosuri')">Sosuri</button>
+        <button class="tab-btn" onclick="openTab('salate')">Salate</button>
+        <button class="tab-btn" onclick="openTab('desert')">Desert</button>
+        <button class="tab-btn" onclick="openTab('bauturi')">Băuturi</button>
+        <button class="tab-btn" onclick="openTab('platouri')">Platouri</button>
+        <button class="tab-btn" onclick="openTab('portii')">Porții</button>
+        <button class="tab-btn" onclick="openTab('promotii')">Promoții</button>
+    </div>
+
+    <!-- TAB CONTENT SECTIONS -->
+
+    <!-- SHAORMA -->
+    <div id="shaorma" class="tab-content active">
+        <h2 style="color:#ff3c00;">Shaorma</h2>
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <img src="https://i.imgur.com/1pQm7yR.png">
+                <div class="info">
+                    <h3>Shaorma Pui</h3>
+                    <p>Carne fragedă de pui, legume proaspete, sosuri la alegere.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://i.imgur.com/1pQm7yR.png">
+                <div class="info">
+                    <h3>Shaorma Vită & Curcan</h3>
+                    <p>Mix premium de vită și curcan, gust intens.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://i.imgur.com/1pQm7yR.png">
+                <div class="info">
+                    <h3>Shaorma Mixt</h3>
+                    <p>Combinația perfectă de pui + vită & curcan.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MENIURI -->
+    <div id="meniuri" class="tab-content">
+        <h2 style="color:#ff3c00;">Meniuri</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Meniu Shaorma</h3>
+                    <p>Shaorma + cartofi + băutură.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SANDWICH -->
+    <div id="sandwich" class="tab-content">
+        <h2 style="color:#ff3c00;">Sandwich</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Sandwich Pui</h3>
+                    <p>Pui fraged, legume, sosuri.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BURGER -->
+    <div id="burger" class="tab-content">
+        <h2 style="color:#ff3c00;">Burger</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Burger Clasic</h3>
+                    <p>Carne suculentă, brânză, sos special.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GARNITURI -->
+    <div id="garnituri" class="tab-content">
+        <h2 style="color:#ff3c00;">Garnituri</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Cartofi prăjiți</h3>
+                    <p>Crocant și auriu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOSURI -->
+    <div id="sosuri" class="tab-content">
+        <h2 style="color:#ff3c00;">Sosuri</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Sos Usturoi</h3>
+                    <p>Aromat și intens.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SALATE -->
+    <div id="salate" class="tab-content">
+        <h2 style="color:#ff3c00;">Salate</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Salată Coleslaw</h3>
+                    <p>Proaspătă și crocantă.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESERT -->
+    <div id="desert" class="tab-content">
+        <h2 style="color:#ff3c00;">Desert</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Clătite</h3>
+                    <p>Umplutură la alegere.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BĂUTURI -->
+    <div id="bauturi" class="tab-content">
+        <h2 style="color:#ff3c00;">Băuturi</h2>
+
+        <h3 style="margin-top:20px;">Răcoritoare</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Coca-Cola</h3>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Alcoolice</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Bere</h3>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Non-Alcoolice</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Apă plată</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLATOURI -->
+    <div id="platouri" class="tab-content">
+        <h2 style="color:#ff3c00;">Platouri</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Platou Mix</h3>
+                    <p>Pentru 2–4 persoane.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORȚII -->
+    <div id="portii" class="tab-content">
+        <h2 style="color:#ff3c00;">Porții</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://i.imgur.com/7q5x8pB.png">
+                <div class="info">
+                    <h3>Carne la farfurie</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROMOȚII -->
+    <div id="promotii" class="tab-content">
+        <h2 style="color:#ff3c00;">Promoții</h2>
+        <p>Momentan nu există promoții active.</p>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

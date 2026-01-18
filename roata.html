@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roata Premiilor – Shaormeria 5 Drumuri</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    background: #0d0d0d;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #111;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    border-bottom: 2px solid #ff3c00;
+}
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.navbar a.highlight {
+    color: #ff3c00;
+}
+
+/* WHEEL */
+.wheel-container {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.wheel-wrapper {
+    position: relative;
+    width: 360px;
+    height: 360px;
+}
+.pointer {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 30px solid #ff3c00;
+    filter: drop-shadow(0 0 10px #ff3c00);
+    z-index: 10;
+}
+#wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform: rotate(0deg);
+    transition: transform 5s cubic-bezier(0.25, 0.1, 0.1, 1);
+    overflow: hidden;
+    border: 4px solid #ff3c00;
+    box-shadow: 0 0 25px #ff3c00aa;
+}
+
+/* SEGMENTE */
+.segment {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    top: 50%;
+    left: 50%;
+    transform-origin: 0% 0%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.2;
+    border: 1px solid #ff3c00;
+    pointer-events: none;
+}
+
+
+
+/* LED-uri */
+.led-ring {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 2px dashed #ffae6b;
+    animation: spin 2s linear infinite;
+    top: -10px;
+    left: -10px;
+    pointer-events: none;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* BUTTON */
+.spin-btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #ff3c00;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* RESULT */
+.result-box {
+    margin-top: 25px;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #ff3c00;
+    box-shadow: 0 0 15px #ff3c00aa;
+    display: none;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    background: #111;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html">Acasă</a>
+    <a href="meniu.html">Meniu</a>
+    <a href="promotii.html">Promoții</a>
+    <a href="recenzii.html">Recenzii</a>
+    <a href="contact.html">Contact</a>
+    <a href="roata.html" class="highlight">Roata Premiilor</a>
+</nav>
+
+<h1 style="color:#ff3c00;">Roata Premiilor</h1>
+
+<div class="wheel-container">
+    <div class="wheel-wrapper">
+        <div class="pointer"></div>
+
+        <div id="wheel">
+
+            <div class="segment" style="transform: rotate(0deg) skewY(-45deg); background:#ff3c00;">
+                20% Reducere<br>Shaorma Lipie
+            </div>
+
+            <div class="segment" style="transform: rotate(45deg) skewY(-45deg); background:#1a1a1a;">
+                Porție Nuggets
+            </div>
+
+            <div class="segment" style="transform: rotate(90deg) skewY(-45deg); background:#ff6a00;">
+                10% Reducere<br>Meniu Burger
+            </div>
+
+            <div class="segment" style="transform: rotate(135deg) skewY(-45deg); background:#111;">
+                Doză suc<br>la alegere
+            </div>
+
+            <div class="segment" style="transform: rotate(180deg) skewY(-45deg); background:#ff3c00;">
+                5 Coaste<br>de pui
+            </div>
+
+            <div class="segment" style="transform: rotate(225deg) skewY(-45deg); background:#1a1a1a;">
+                Cartofi gratis
+            </div>
+
+            <div class="segment" style="transform: rotate(270deg) skewY(-45deg); background:#ff6a00;">
+                Sos gratuit
+            </div>
+
+            <div class="segment" style="transform: rotate(315deg) skewY(-45deg); background:#111;">
+                Mai încearcă
+            </div>
+
+        </div>
+
+        <div class="led-ring"></div>
+    </div>
+
+    <button class="spin-btn" onclick="spinWheel()">Învârte Roata</button>
+
+    <div id="result" class="result-box">
+        <h2 id="result-text"></h2>
+        <a id="claim-link" class="spin-btn" href="revendica.html">Revendică premiul</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 Shaormeria 5 Drumuri • Toate drepturile rezervate
+</footer>
+
+<script>
+const wheel = document.getElementById("wheel");
+const resultBox = document.getElementById("result");
+const resultText = document.getElementById("result-text");
+const claimLink = document.getElementById("claim-link");
+
+const prizes = [
+    "20% Reducere Shaorma Lipie",
+    "Porție Nuggets",
+    "10% Reducere Meniu Burger",
+    "Doză suc la alegere",
+    "5 Coaste de pui gratuit",
+    "Cartofi gratis",
+    "Sos gratuit",
+    "Mai încearcă"
+];
+
+const SEGMENTS = prizes.length;
+const SEGMENT_ANGLE = 360 / SEGMENTS;
+let currentRotation = 0;
+
+function spinWheel() {
+    resultBox.style.display = "none";
+
+    // 🔗 CEREM PREMIUL DE LA PHP
+    fetch("spin.php")
+        .then(res => res.json())
+        .then(data => {
+
+            // ⛔ a jucat deja
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            const prizeIndex = data.index;
+            const prize = data.prize;
+            const code = data.code;
+
+            // 🎯 calculăm rotația EXACTĂ
+            const targetAngle =
+                360 - (prizeIndex * SEGMENT_ANGLE + SEGMENT_ANGLE / 2);
+
+            currentRotation += 5 * 360 + targetAngle;
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                resultText.innerHTML = `
+                    Ai câștigat: <strong>${prize}</strong><br>
+                    Cod: <strong>${code}</strong>
+                `;
+
+                if (prize === "Mai încearcă") {
+                    claimLink.style.display = "none";
+                } else {
+                    claimLink.style.display = "inline-block";
+                    claimLink.href = `revendica.html?cod=${code}`;
+                    confetti({ particleCount: 200, spread: 70 });
+                }
+
+                resultBox.style.display = "block";
+            }, 5200);
+        })
+        .catch(() => {
+            alert("Eroare server. Încearcă mai târziu.");
+        });
+}
+</script>
+
+</body>
+</html>

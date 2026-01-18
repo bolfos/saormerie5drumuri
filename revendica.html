@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revendică Premiul – Shaormeria 5 Drumuri</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .claim-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .claim-box {
+            background: #1a1a1a;
+            border: 1px solid #ff3c00;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 0 20px #ff3c00aa;
+            text-align: center;
+        }
+
+        .claim-input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ff3c00;
+            background: #0d0d0d;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .claim-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #ff3c00;
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .success-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #113311;
+            border: 1px solid #22cc22;
+            border-radius: 8px;
+            color: #aaffaa;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">Acasă</a>
+        <a href="meniu.html">Meniu</a>
+        <a href="promotii.html">Promoții</a>
+        <a href="recenzii.html">Recenzii</a>
+        <a href="contact.html">Contact</a>
+        <a href="roata.html">Roata Premiilor</a>
+    </nav>
+
+    <h1 style="text-align:center; margin-top:25px; color:#ff3c00;">Revendică Premiul</h1>
+
+    <div class="claim-container">
+        <div class="claim-box">
+
+            <input type="text" id="name" class="claim-input" placeholder="Numele tău">
+            <input type="text" id="code" class="claim-input" placeholder="Codul premiului">
+
+            <button class="claim-btn" onclick="submitClaim()">Trimite</button>
+
+            <div id="success" class="success-box">
+                Cererea ta a fost trimisă cu succes!  
+                Te așteptăm la Shaormeria 5 Drumuri pentru validare.
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Shaormeria 5 Drumuri • Toate drepturile rezervate</p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const cod = urlParams.get("cod");
+
+        if (cod) {
+            document.getElementById("code").value = cod;
+        }
+
+        function submitClaim() {
+            const name = document.getElementById("name").value.trim();
+            const code = document.getElementById("code").value.trim();
+            const success = document.getElementById("success");
+
+            if (name === "" || code === "") {
+                alert("Te rugăm să completezi toate câmpurile.");
+                return;
+            }
+
+            success.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
